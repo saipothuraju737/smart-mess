@@ -1,0 +1,9 @@
+{% extends "base_auth.html" %}{% block title %}Activate account{% endblock %}
+{% block body %}<h1>Activate your account</h1><p class="sub">Enter the activation code your mess owner gave you (valid 7 days).</p>
+<form data-url="/api/auth/student/activate" data-done="Account ready. You can log in now." novalidate class="two">
+{% for n,l,t in [("affiliation_id","College affiliation ID",""),("roll_no","Roll number",""),("code","Activation code","")] %}
+<label class="{{'wide' if n=='code' else ''}}">{{l}}<span class="f"><input name="{{n}}" required style="padding-left:12px"></span><small class="fe" data-for="{{n}}"></small></label>{% endfor %}
+{% for n,l in [("password","New password"),("confirm","Confirm password")] %}
+<label>{{l}}<span class="f"><i>🔒</i><input name="{{n}}" type="password" autocomplete="new-password" required><button type="button" class="eye" aria-label="Show password">👁</button></span><small class="fe" data-for="{{n}}"></small></label>{% endfor %}
+<p class="err wide" role="alert"></p><button class="go wide">Activate</button></form>
+<p class="alt"><a href="/student/login">Back to student login</a></p>{% endblock %}

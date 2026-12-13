@@ -1,0 +1,9 @@
+{% extends "panel_base.html" %}{% block title %}My attendance{% endblock %}
+{% block body %}<p><a class="btn" href="/scan">Mark attendance</a></p><h1 id="who">My attendance</h1><p id="meta" class="muted">Loading…</p>
+<section class="card"><h2>Attendance history</h2><p id="empty" class="muted" hidden>No meals recorded yet. Scan the mess QR code at mealtime to be marked present.</p>
+<div class="scroll"><table id="t" hidden><thead><tr><th>Date</th><th>Meal</th><th>Food</th><th>Recorded by</th></tr></thead><tbody></tbody></table></div><p id="err" class="error" role="alert"></p></section>
+<section class="card"><h2>Change password</h2><form id="wf" class="wgrid" autocomplete="off">
+{% for n,l in [("current_password","Current password"),("new_password","New password (10+ characters, letters and digits)"),("confirm","Confirm new password")] %}
+<label>{{l}}<input name="{{n}}" type="password" required autocomplete="{{'current-password' if n=='current_password' else 'new-password'}}"><small class="error" data-for="{{n}}"></small></label>{% endfor %}
+<div class="actions wide"><button class="btn">Change password</button></div></form><p id="pwmsg" class="muted" role="status"></p></section>
+{% endblock %}{% block script %}<script src="/student_home.js"></script>{% endblock %}

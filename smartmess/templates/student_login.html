@@ -1,0 +1,8 @@
+{% extends "base_auth.html" %}{% block title %}Student login{% endblock %}
+{% block body %}<h1>Student login</h1><p class="sub">Use your college ID and roll number.</p>
+<form data-url="/api/auth/student/login" data-next="/student" novalidate>
+<label>College affiliation ID<span class="f"><i>🏫</i><input name="affiliation_id" required></span></label>
+<label>Roll number<span class="f"><i>🆔</i><input name="roll_no" autocomplete="username" required></span></label>
+<label>Password<span class="f"><i>🔒</i><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Show password">👁</button></span></label>
+<p class="err" role="alert"></p><button class="go">Log in</button></form>
+<p class="alt">First time? <a href="/student/activate">Activate your account</a> · <a href="/login">Owner login</a></p>{% endblock %}

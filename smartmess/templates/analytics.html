@@ -1,0 +1,14 @@
+{% extends "panel_base.html" %}{% block title %}Analytics{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Analytics and reports</h1><p id="msg" class="error" role="alert"></p>
+<form id="ff" class="tools"><label>From<input type="date" name="start" required></label><label>To<input type="date" name="end" required></label>
+<select name="meal" aria-label="Meal"><option value="">All meals</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+<select name="event_type" aria-label="Event type"><option value="">All days</option><option value="exam_internal">Internal exam days</option><option value="exam_semester">Semester exam days</option><option value="festival">Festival days</option><option value="holiday">Public holidays</option><option value="college_event">College events</option><option value="special_food">Special food days</option></select>
+<select name="group" aria-label="Group by"><option value="day">Daily</option><option value="week">Weekly</option><option value="month">Monthly</option></select><button class="btn">Update</button></form>
+<div class="actions"><a class="btn alt" id="csv" href="#">Download CSV</a><a class="btn alt" id="pdf" href="#">Download PDF</a></div>
+<div class="three" id="tiles"></div>
+<section class="card"><h2>Attendance: veg and non-veg</h2><p class="muted"><span class="key actual"></span> Actual &nbsp; <span class="key pred"></span> Predicted</p><div class="chart"><canvas id="c1" role="img" aria-label="Recorded veg and non-veg attendance with predicted total"></canvas></div><p class="muted" id="c1e" hidden>No attendance in this selection.</p></section>
+<section class="card"><h2>Predicted, recommended and actual</h2><div class="chart"><canvas id="c3" role="img" aria-label="Predicted, recommended and actual attendance"></canvas></div><p class="muted" id="c3e" hidden>No saved predictions in this selection.</p></section>
+<section class="card"><h2>Waste and shortages</h2><div class="chart"><canvas id="c2" role="img" aria-label="Plates wasted and short"></canvas></div><p class="muted" id="c2e" hidden>No waste records in this selection.</p></section>
+<section class="card"><h2>Report table</h2><p id="empty" class="muted" hidden>No data in this selection.</p><div class="scroll"><table id="t"><thead><tr><th>Period</th><th>Meals</th><th>Attendance</th><th>Veg</th><th>Non-veg</th><th>Predicted</th><th>Recommended</th><th>Cooked</th><th>Wasted</th><th>Waste kg</th><th>Short</th></tr></thead><tbody></tbody></table></div></section>
+{% endblock %}{% block script %}<script src="/vendor/chart.umd.js"></script><script src="/analytics.js"></script>{% endblock %}

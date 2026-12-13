@@ -1,0 +1,11 @@
+:root{--navy:#0F1E33;--green:#16804B;--bg:#F5F8F6}*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;color:var(--navy);background:#fff}
+.top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;flex-wrap:wrap;z-index:2}
+.top a{color:#fff;text-decoration:none;margin-left:16px}.top .logo{margin:0;font-weight:700;font-size:1.15rem}.top .cta{background:var(--green);padding:8px 14px;border-radius:8px}
+.hero{min-height:78vh;display:grid;align-items:center;color:#fff;padding:96px 0 56px;background:linear-gradient(rgba(15,30,51,.78),rgba(15,30,51,.88)),url(img/food-bg.jpg) center/cover,linear-gradient(135deg,#0F1E33,#16804B)}
+.wrap{width:min(1000px,92%);margin:0 auto}.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1;margin:0 0 16px;max-width:14ch}.hero p{max-width:60ch;font-size:1.1rem;color:#e3ece7}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 8px}.big{padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:600}.cta.big{background:var(--green);color:#fff}.ghost{border:1px solid #fff;color:#fff}.fine{font-size:.9rem;color:#c9d7d0}
+.block{padding:56px 0}h2{font-size:1.7rem;margin:0 0 20px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.steps div{background:var(--bg);border-radius:14px;padding:22px}.steps b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff}.steps h3{margin:12px 0 6px}
+.band{background:var(--bg)}.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}.grid li{background:#fff;border:1px solid #dbe3e8;border-radius:10px;padding:14px 16px}
+.muted{color:#51606f}footer{background:var(--navy);color:#c9d7d0;text-align:center;padding:24px;font-size:.9rem}a{color:var(--green)}:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(max-width:560px){.top nav a{margin-left:10px;font-size:.9rem}}

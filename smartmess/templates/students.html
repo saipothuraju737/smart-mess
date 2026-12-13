@@ -1,0 +1,22 @@
+{% extends "panel_base.html" %}{% block title %}Students{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Students</h1>
+<div class="tools"><input id="q" type="search" placeholder="Search name or roll number" aria-label="Search">
+<select id="dept" aria-label="Department"><option value="">All departments</option></select>
+<select id="year" aria-label="Year"><option value="">All years</option>{% for y in range(1,7) %}<option>{{y}}</option>{% endfor %}</select>
+<select id="status" aria-label="Status"><option value="">All</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
+<button class="btn" id="add">Add student</button><label class="btn alt">Import CSV / Excel<input id="file" type="file" accept=".csv,.xlsx" hidden></label></div>
+<p class="muted">Import columns: Name, Roll Number, Department, Year, Email, Mobile. Name and Roll Number are required.</p>
+<p id="msg" class="error" role="alert"></p>
+<div class="scroll"><table id="t"><thead><tr><th>Roll no.</th><th>Name</th><th>Department</th><th>Year</th><th>Account</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+<p id="empty" class="muted" hidden>No students found. Add one or import a file.</p>
+<dialog id="form"><form method="dialog" id="sf"><h2 id="ftitle">Student</h2>
+{% for n,l in [("name","Name"),("roll_no","Roll number"),("department","Department"),("year","Year (1-8)"),("email","Email (optional)"),("mobile","Mobile (optional)")] %}
+<label>{{l}}<input name="{{n}}"><small class="error" data-for="{{n}}"></small></label>{% endfor %}
+<div class="actions"><button class="btn">Save</button><button class="btn alt" type="button" data-close>Cancel</button></div></form></dialog>
+<dialog id="codes"><h2>Activation codes</h2><p class="muted">Shown only now. Share each code with the student privately. Each works for 7 days.</p>
+<div class="scroll"><table id="ct"><thead><tr><th>Roll no.</th><th>Name</th><th>Code</th></tr></thead><tbody></tbody></table></div>
+<div class="actions"><button class="btn" id="dl">Download CSV</button><button class="btn alt" data-close>Close</button></div></dialog>
+<dialog id="hist"><h2 id="htitle">Attendance</h2><p id="hempty" class="muted" hidden>No attendance recorded yet.</p>
+<div class="scroll"><table id="ht"><thead><tr><th>Date</th><th>Meal</th><th>Food</th><th>Source</th></tr></thead><tbody></tbody></table></div><div class="actions"><button class="btn alt" data-close>Close</button></div></dialog>
+{% endblock %}{% block script %}<script src="/students.js"></script>{% endblock %}

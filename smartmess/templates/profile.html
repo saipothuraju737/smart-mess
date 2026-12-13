@@ -1,0 +1,14 @@
+{% extends "panel_base.html" %}{% block title %}Profile{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Profile and settings</h1><p id="msg" class="error" role="alert"></p>
+<section class="card"><h2>Your college</h2><dl class="facts" id="college"></dl>
+<p class="muted">The college name, affiliation ID and email cannot be changed here, because they identify your account. Contact the platform administrator if one is wrong.</p>
+<p><a href="/recommendations">Safety margin and student capacity</a> are set on the Cooking page.</p></section>
+<section class="card"><h2>Your details</h2><form id="pf" class="wgrid"><label>Your name<input name="full_name" required maxlength="120"><small class="error" data-for="full_name"></small></label>
+<label>Mobile number<input name="mobile" type="tel" required><small class="error" data-for="mobile"></small></label>
+<p class="muted wide">Username: <strong id="uname"></strong> · Email: <strong id="email"></strong></p><div class="actions wide"><button class="btn">Save details</button></div></form></section>
+<section class="card"><h2>Change password</h2><form id="wf" class="wgrid" autocomplete="off">
+{% for n,l in [("current_password","Current password"),("new_password","New password (10+ characters, letters and digits)"),("confirm","Confirm new password")] %}
+<label>{{l}}<input name="{{n}}" type="password" required autocomplete="{{'current-password' if n=='current_password' else 'new-password'}}"><small class="error" data-for="{{n}}"></small></label>{% endfor %}
+<div class="actions wide"><button class="btn">Change password</button></div></form><p class="muted">Changing your password signs you out on every other device.</p></section>
+{% endblock %}{% block script %}<script src="/profile.js"></script>{% endblock %}

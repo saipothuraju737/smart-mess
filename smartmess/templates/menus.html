@@ -1,0 +1,16 @@
+{% extends "panel_base.html" %}{% block title %}Menus{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Menus</h1><p id="msg" class="error" role="alert"></p>
+<div class="tools"><button class="btn alt" id="prev">‹ Previous week</button><input type="date" id="goto" aria-label="Go to date"><button class="btn alt" id="today">This week</button><button class="btn alt" id="next">Next week ›</button>
+<button class="btn" id="copy">Copy previous week here</button></div>
+<h2 id="range"></h2><p class="muted">Click a meal to add or edit it. ★ marks special meals. Events for each day are shown under the date.</p>
+<div class="scroll"><table id="grid" class="grid"><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody></tbody></table></div>
+<section class="card"><h2>Special meals · next 30 days</h2><p id="sempty" class="muted" hidden>No special meals planned. Mark a meal as special or high demand to list it here.</p><ul id="specials"></ul></section>
+<dialog id="form"><form method="dialog" id="mf"><h2 id="ftitle"></h2>
+<label>Menu name<input name="name" maxlength="200" required placeholder="e.g. Rice, Dal, Chicken Curry"><small class="error" data-for="name"></small></label>
+<label>Description (optional)<textarea name="description" rows="2" maxlength="500"></textarea></label>
+<div class="checks"><label><input type="checkbox" name="veg" checked> Vegetarian available</label><label><input type="checkbox" name="nonveg"> Non-vegetarian available</label><label><input type="checkbox" name="dessert"> Dessert</label></div><small class="error" data-for="veg"></small>
+<label>Special level<select name="special_level"><option value="0">Normal</option><option value="1">Weekly special</option><option value="2">Special</option><option value="3">Big special</option></select></label>
+<label>Expected demand<select name="demand_category"><option value="low">Lower than usual</option><option value="normal" selected>Normal</option><option value="high">Higher than usual</option></select></label>
+<div class="actions"><button class="btn">Save</button><button class="btn alt" type="button" id="del" hidden>Delete</button><button class="btn alt" type="button" data-close>Cancel</button></div></form></dialog>
+{% endblock %}{% block script %}<script src="/menus.js"></script>{% endblock %}

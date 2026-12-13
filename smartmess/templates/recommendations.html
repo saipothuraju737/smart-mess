@@ -1,0 +1,16 @@
+{% extends "panel_base.html" %}{% block title %}Cooking recommendations{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Cooking recommendations</h1>
+<p class="muted">Recommended servings = expected demand + a safety margin, never more than your student capacity.</p><p id="msg" class="error" role="alert"></p>
+<section class="card"><h2>Settings</h2><form id="sf" class="tools"><label>Safety margin (%)<input name="safety_margin" type="number" min="0" max="50" step="0.5" required></label>
+<label>Student capacity<input name="capacity" type="number" min="1" max="20000" required></label><button class="btn">Save settings</button></form>
+<p class="muted" id="cap"></p><small class="error" id="serr"></small></section>
+<section class="card"><h2>Recommend for a meal</h2>
+<form id="rf" class="tools"><input type="date" name="date" required aria-label="Date"><select name="meal" aria-label="Meal"><option value="breakfast">Breakfast</option><option value="lunch" selected>Lunch</option><option value="dinner">Dinner</option></select><button class="btn">Calculate</button></form>
+<details><summary>Optional: set your own limits</summary><div class="tools"><input name="min_veg" type="number" min="0" placeholder="Minimum veg" form="rf" aria-label="Minimum veg"><input name="min_nonveg" type="number" min="0" placeholder="Minimum non-veg" form="rf" aria-label="Minimum non-veg"><input name="adjust_veg" type="number" min="0" placeholder="Fixed veg number" form="rf" aria-label="Fixed veg"><input name="adjust_nonveg" type="number" min="0" placeholder="Fixed non-veg number" form="rf" aria-label="Fixed non-veg"></div></details>
+<div id="out" hidden><p id="banner" class="banner"></p>
+<div class="scroll"><table id="rt"><thead><tr><th></th><th>Expected demand</th><th>Safety margin</th><th>Cook this many servings</th></tr></thead><tbody></tbody></table></div>
+<p id="method" class="muted"></p><ul id="notes"></ul><div class="actions"><button class="btn" id="save">Save this recommendation</button></div></div></section>
+<section class="card"><h2>Saved recommendations and what happened</h2><p id="sum" class="muted"></p><p id="empty" class="muted" hidden>Nothing saved yet. Calculate a meal and save it; attendance is compared after the meal.</p>
+<div class="scroll"><table id="ht" hidden><thead><tr><th>Date</th><th>Meal</th><th>Expected</th><th>Cook</th><th>Actual attendance</th><th>Result</th><th>Cooked / waste</th></tr></thead><tbody></tbody></table></div></section>
+{% endblock %}{% block script %}<script src="/recommendations.js"></script>{% endblock %}

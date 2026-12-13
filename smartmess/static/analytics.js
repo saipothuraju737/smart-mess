@@ -1,0 +1,18 @@
+const GREEN="#16804B",NAVY="#0F1E33",AMBER="#B45309",RED="#B42318",F=$("ff").elements,say=t=>$("msg").textContent=t||"",iso=d=>d.toLocaleDateString("en-CA"),f=x=>x===null||x===undefined?"—":x;
+let charts={};
+const query=()=>new URLSearchParams(Object.fromEntries(new FormData($("ff"))));
+function draw(id,config,empty){if(charts[id])charts[id].destroy();$(id).parentElement.hidden=empty;$(id+"e").hidden=!empty;if(!empty)charts[id]=new Chart($(id),config)}
+function tile(box,label,value,sub){const c=document.createElement("div");c.className="stat";const a=document.createElement("span");a.textContent=label;const b=document.createElement("strong");b.style.fontSize="1.5rem";b.textContent=value;c.append(a,b);if(sub){const s=document.createElement("small");s.textContent=sub;c.append(s)}box.append(c)}
+async function load(){say();const q=query();$("csv").href="/api/reports/export?format=csv&"+q;$("pdf").href="/api/reports/export?format=pdf&"+q;
+try{const d=await get("/api/analytics?"+q),s=d.summary,t=$("tiles");t.textContent="";const pc=x=>x===null?"—":Math.round(x*100)+"%";
+tile(t,"Attendance recorded",s.attendance,`${pc(s.veg_share)} veg`);tile(t,"Plates cooked",s.cooked||"—");tile(t,"Plates wasted",s.waste_plates,s.waste_share!==null?pc(s.waste_share)+" of cooked":"");
+tile(t,"Meals short",s.shortage_meals,`${s.shortage_plates} plates`);const r=s.waste_reduction;
+tile(t,"Waste change vs previous period",r.enough_data&&r.percent_reduction!==undefined?(r.percent_reduction>=0?`${r.percent_reduction}% less`:`${Math.abs(r.percent_reduction)}% more`):"not enough data",r.enough_data?"average plates wasted per meal":"needs 3+ records in each period");
+const p=s.prediction;tile(t,"Prediction vs actual",p.compared?`±${p.mean_abs_error}`:"—",p.compared?`students, ${p.compared} meals; recommendation enough ${p.recommendation_covered}, short ${p.recommendation_short}`:"no saved predictions with attendance");
+const rows=d.rows,labels=rows.map(x=>x.period);
+draw("c1",{type:"bar",data:{labels,datasets:[{label:"Veg (actual)",data:rows.map(x=>x.veg),backgroundColor:GREEN,stack:"a"},{label:"Non-veg (actual)",data:rows.map(x=>x.nonveg),backgroundColor:NAVY,stack:"a"},{type:"line",label:"Predicted total",data:rows.map(x=>x.predicted),borderColor:AMBER,borderDash:[6,4],backgroundColor:AMBER}]},options:{maintainAspectRatio:false,scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true}}}},!rows.some(x=>x.attendance));
+draw("c3",{type:"line",data:{labels,datasets:[{label:"Predicted",data:rows.map(x=>x.predicted),borderColor:AMBER,borderDash:[6,4],backgroundColor:AMBER},{label:"Recommended to cook",data:rows.map(x=>x.recommended),borderColor:"#6b7280",borderDash:[2,3],backgroundColor:"#6b7280"},{label:"Actual attendance",data:rows.map(x=>x.attendance),borderColor:GREEN,backgroundColor:GREEN}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}},!rows.some(x=>x.predicted!==null));
+draw("c2",{type:"bar",data:{labels,datasets:[{label:"Plates wasted",data:rows.map(x=>x.waste_plates),backgroundColor:AMBER},{type:"line",label:"Plates short",data:rows.map(x=>x.shortage),borderColor:RED,backgroundColor:RED}]},options:{maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}},!rows.some(x=>x.waste_plates!==null));
+const tb=$("t").tBodies[0];tb.textContent="";$("empty").hidden=rows.length>0;rows.forEach(x=>row(tb,[x.period,x.meals,f(x.attendance),f(x.veg),f(x.nonveg),f(x.predicted),f(x.recommended),f(x.cooked),f(x.waste_plates),f(x.waste_kg),f(x.shortage)]))}
+catch{say("Could not load analytics.")}}
+const e=new Date(),s=new Date();s.setDate(s.getDate()-29);F.start.value=iso(s);F.end.value=iso(e);$("ff").onsubmit=ev=>{ev.preventDefault();load()};load();

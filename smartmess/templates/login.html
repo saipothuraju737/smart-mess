@@ -1,0 +1,7 @@
+{% extends "base_auth.html" %}{% block title %}Log in{% endblock %}
+{% block body %}<h1>Owner login</h1><p class="sub">Sign in to manage your college mess.</p>
+<form data-url="/api/auth/login" data-next="/dashboard" novalidate>
+<label>Username or email<span class="f"><i>👤</i><input name="username" autocomplete="username" required></span></label>
+<label>Password<span class="f"><i>🔒</i><input name="password" type="password" autocomplete="current-password" required><button type="button" class="eye" aria-label="Show password">👁</button></span></label>
+<p class="err" role="alert"></p><button class="go">Log in</button></form>
+<p class="alt"><a href="/student/login">Student login</a> · New college? <a href="/register">Register your mess</a></p>{% endblock %}

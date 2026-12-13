@@ -1,0 +1,18 @@
+{% extends "panel_base.html" %}{% block title %}Events{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Exams, festivals and special days</h1><p class="muted">The prediction learns from real attendance on days like these. Expected impact is only your own note; it does not change the prediction.</p>
+<p id="msg" class="error" role="alert"></p>
+<div class="tools"><select id="type" aria-label="Type"><option value="">All types</option></select>
+<select id="when" aria-label="When"><option value="upcoming">Current and upcoming</option><option value="past">Past 60 days</option></select><button class="btn" id="add">Add event</button></div>
+<p id="empty" class="muted" hidden>No events found.</p>
+<div class="scroll"><table id="t"><thead><tr><th>Event</th><th>Type</th><th>Dates</th><th>Meal</th><th>Expected impact</th><th>Actions</th></tr></thead><tbody></tbody></table></div>
+<dialog id="form"><form method="dialog" id="ef"><h2 id="ftitle"></h2>
+<label>Event name<input name="name" maxlength="160" required><small class="error" data-for="name"></small></label>
+<label>Type<select name="type" id="ftype"></select><small class="error" data-for="type"></small></label>
+<label>Start date<input type="date" name="start_date" required><small class="error" data-for="start_date"></small></label>
+<label>End date<input type="date" name="end_date" required><small class="error" data-for="end_date"></small></label>
+<label>Meal<select name="meal"><option value="">All meals</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></label>
+<label>Expected impact on attendance<select name="impact"><option value="unknown">Not sure</option><option value="reduced">Reduced</option><option value="increased">Increased</option><option value="none">No change</option></select></label>
+<label>Description<textarea name="note" rows="2" maxlength="500"></textarea></label>
+<div class="actions"><button class="btn">Save</button><button class="btn alt" type="button" data-close>Cancel</button></div></form></dialog>
+{% endblock %}{% block script %}<script src="/events.js"></script>{% endblock %}

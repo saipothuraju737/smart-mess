@@ -1,0 +1,18 @@
+{% extends "panel_base.html" %}{% block title %}Attendance{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Attendance</h1><p id="msg" class="error" role="alert"></p>
+<section class="card"><h2>Mess QR code</h2><p class="muted" id="qrstate">Loading…</p>
+<p class="muted">Students scan it with their phone camera, log in, and choose Veg or Non-veg. The code only works for students of your college, during meal times. Printing it once is enough; generating a new one cancels the old one.</p>
+<div class="actions"><button class="btn" id="gen">Generate new QR code</button><button class="btn alt" id="rev">Revoke QR code</button></div>
+<div id="qrbox" hidden class="qrbox"><h3 id="qrname"></h3><img id="qrimg" alt="Attendance QR code" width="260" height="260"><p>Scan to mark meal attendance</p>
+<div class="actions noprint"><a class="btn" id="qrdl" download="mess-qr.png">Download PNG</a><button class="btn alt" id="qrprint">Print</button></div></div></section>
+<section class="card"><h2>Meal times</h2><p class="muted">Attendance can only be marked inside these times.</p><form id="wf" class="wins"></form><div class="actions"><button class="btn" id="wsave">Save times</button></div></section>
+<section class="card"><h2>Mark attendance manually</h2><p class="muted">Use when a student cannot scan (no camera or phone).</p>
+<form id="mf" class="tools"><input name="roll_no" placeholder="Roll number" required aria-label="Roll number">
+<select name="meal" aria-label="Meal"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+<select name="choice" aria-label="Food"><option value="veg">Veg</option><option value="nonveg">Non-veg</option></select>
+<input type="date" name="date" aria-label="Date"><button class="btn">Mark present</button></form></section>
+<section class="card"><h2>Attendance records</h2><div class="tools"><input type="date" id="day" aria-label="Date"><select id="meal" aria-label="Meal filter"><option value="">All meals</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></div>
+<p id="counts" class="muted"></p><p id="empty" class="muted" hidden>No attendance recorded for this selection.</p>
+<div class="scroll"><table id="t"><thead><tr><th>Time</th><th>Roll no.</th><th>Name</th><th>Meal</th><th>Food</th><th>Source</th><th></th></tr></thead><tbody></tbody></table></div></section>
+{% endblock %}{% block script %}<script src="/attendance.js"></script>{% endblock %}

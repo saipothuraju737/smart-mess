@@ -1,0 +1,15 @@
+{% extends "panel_base.html" %}{% block title %}Food waste{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Food waste</h1><p class="muted">Record what was cooked and what was left over after each meal. Everything below is calculated only from your own records.</p><p id="msg" class="error" role="alert"></p>
+<section class="card"><h2>Record a meal</h2>
+<form id="wf" class="wgrid"><label>Date<input type="date" name="date" required></label>
+<label>Meal<select name="meal"><option value="breakfast">Breakfast</option><option value="lunch" selected>Lunch</option><option value="dinner">Dinner</option></select></label>
+<p id="hint" class="muted wide"></p>
+{% for n,l,h in [("cooked","Plates cooked","Total servings prepared"),("waste_plates","Plates wasted","Servings left over or thrown away"),("shortage","Plates short","Students who could not be served (0 if none)"),("waste_kg","Waste weight (kg), optional","Leave empty if you did not weigh it"),("veg_waste_plates","Veg plates wasted, optional",""),("nonveg_waste_plates","Non-veg plates wasted, optional","")] %}
+<label>{{l}}<input name="{{n}}" type="number" min="0" {% if n=='waste_kg' %}step="0.1"{% endif %} {% if n in ('cooked','waste_plates') %}required{% endif %}><small class="muted">{{h}}</small><small class="error" data-for="{{n}}"></small></label>{% endfor %}
+<label class="wide">Notes (optional)<textarea name="notes" rows="2" maxlength="500"></textarea></label>
+<div class="actions wide"><button class="btn">Save record</button></div></form></section>
+<section class="card"><h2>What your records show</h2><div id="tiles" class="three"></div><p id="trend" class="banner" hidden></p><p id="iempty" class="muted" hidden>No patterns yet. They appear once enough meals are recorded (at least 3 records back each finding).</p><ul id="finds"></ul><p class="muted" id="inote"></p></section>
+<section class="card"><h2>Recent meals</h2><p id="empty" class="muted" hidden>No meals recorded in the last 30 days.</p>
+<div class="scroll"><table id="t" hidden><thead><tr><th>Date</th><th>Meal</th><th>Recommended</th><th>Attendance</th><th>Cooked</th><th>Wasted</th><th>Short</th><th>Compared with previous</th><th></th></tr></thead><tbody></tbody></table></div></section>
+{% endblock %}{% block script %}<script src="/waste.js"></script>{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "panel_base.html" %}{% block title %}Demand prediction{% endblock %}
+{% block nav %}{% include "owner_nav.html" %}{% endblock %}
+{% block body %}<h1>Veg and non-veg demand</h1>
+<p class="muted">Predictions learn from the attendance your students record. They count recorded students only, never the same student twice, and never more than your active students.</p>
+<p id="msg" class="error" role="alert"></p>
+<section class="card"><h2>How much history do we have?</h2><div class="scroll"><table id="ready"><thead><tr><th>Meal</th><th>Meals recorded</th><th>From</th><th>To</th><th>Prediction level</th></tr></thead><tbody></tbody></table></div>
+<p class="muted" id="needs"></p></section>
+<section class="card"><h2>Predict a meal</h2>
+<form id="pf" class="tools"><input type="date" name="date" required aria-label="Date"><select name="meal" aria-label="Meal"><option value="breakfast">Breakfast</option><option value="lunch" selected>Lunch</option><option value="dinner">Dinner</option></select>
+<button class="btn">Predict</button></form>
+<details><summary>Optional: set your own limits</summary><div class="tools" id="opts">
+<input name="min_veg" type="number" min="0" placeholder="Minimum veg" form="pf" aria-label="Minimum veg"><input name="min_nonveg" type="number" min="0" placeholder="Minimum non-veg" form="pf" aria-label="Minimum non-veg">
+<input name="adjust_veg" type="number" min="0" placeholder="Fixed veg number" form="pf" aria-label="Manual veg"><input name="adjust_nonveg" type="number" min="0" placeholder="Fixed non-veg number" form="pf" aria-label="Manual non-veg"></div>
+<p class="muted">A minimum raises a low prediction. A fixed number replaces the prediction. Whether non-veg is served comes from the saved menu.</p></details>
+<div id="out" hidden><p id="banner" class="banner"></p><div class="three"><div class="stat"><span>Veg</span><strong id="v"></strong><small id="vr"></small></div>
+<div class="stat"><span>Non-veg</span><strong id="n"></strong><small id="nr"></small></div><div class="stat"><span>Total expected</span><strong id="t"></strong><small id="cap"></small></div></div>
+<p id="method" class="muted"></p><ul id="notes"></ul></div></section>
+<section class="card"><h2>Model comparison</h2><p class="muted">Average error (MAE) in students on the most recent meals, which were held back from training. Lower is better. The weekday average is the baseline every model must beat.</p>
+<p id="perfmsg" class="muted"></p><div id="perf"></div></section>
+{% endblock %}{% block script %}<script src="/predictions.js"></script>{% endblock %}

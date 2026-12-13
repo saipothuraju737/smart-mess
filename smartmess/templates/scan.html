@@ -1,0 +1,8 @@
+{% extends "base_auth.html" %}{% block title %}Mark attendance{% endblock %}
+{% block body %}<h1>Mark attendance</h1><p class="sub" id="status">Checking your login…</p>
+<div id="cam" hidden><video id="video" playsinline muted style="width:100%;border-radius:8px"></video><p class="sub">Point the camera at the QR code in the mess.</p></div>
+<form id="paste" hidden><label>No camera? Paste the QR link or scan it with your phone's camera app<span class="f"><input id="link" style="padding-left:12px" placeholder="https://…/scan#t=…"></span></label><button class="go" id="usel" type="button">Continue</button></form>
+<div id="pick" hidden><p>What are you eating?</p><div class="two"><button class="go" data-c="veg">Veg</button><button class="go" data-c="nonveg">Non-veg</button></div></div>
+<div id="done" class="okmsg" hidden></div><p class="err" id="err" role="alert"></p>
+<p class="alt"><a href="/student">My attendance</a></p>
+<script src="/scan.js"></script>{% endblock %}

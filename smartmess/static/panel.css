@@ -1,0 +1,25 @@
+:root{--navy:#0F1E33;--green:#16804B;--bg:#F5F8F6;--red:#B42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:16px system-ui,sans-serif}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--navy);padding:12px 20px}
+.bar a{color:#fff;text-decoration:none;margin-left:16px}.bar .logo{margin:0;font-weight:700}main{max-width:1000px;margin:0 auto;padding:20px 16px}
+h1{margin:0 0 12px}.muted{color:#51606f;margin:6px 0}.error{color:var(--red);margin:4px 0;font-size:.9rem}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.tools input,.tools select,dialog input{padding:10px;border:1px solid #b9c4cc;border-radius:8px;font:inherit;background:#fff}.tools input{flex:1;min-width:180px}
+.btn,.mini{background:var(--green);color:#fff;border:0;border-radius:8px;padding:10px 14px;font:inherit;cursor:pointer;display:inline-block}.btn.alt,.mini{background:#fff;color:var(--navy);border:1px solid #b9c4cc}
+.mini{padding:5px 9px;font-size:.85rem;margin-right:4px}.card{background:#fff;border-radius:12px;padding:16px;border:1px solid #dbe3e8}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;background:#fff}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #e3e9ed;white-space:nowrap}th{background:#eaf1ed}
+dialog{border:0;border-radius:12px;padding:20px;width:min(94vw,520px)}dialog::backdrop{background:rgba(15,30,51,.6)}dialog label{display:grid;gap:3px;margin:8px 0}.actions{display:flex;gap:8px;margin-top:14px}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.card{margin:16px 0}.qrbox{text-align:center;margin-top:16px}.wins{display:grid;gap:8px}.wins label{display:flex;gap:8px;align-items:center}.wins label{text-transform:none}.wins input{padding:8px}
+.wins label>:first-child{min-width:110px}
+@media print{.bar,.card:not(:first-of-type),#msg,.card>*:not(.qrbox),.noprint,h1{display:none!important}.card{border:0}}
+.grid td,.grid th{white-space:normal;vertical-align:top;min-width:150px}.grid td:first-child{min-width:130px;font-weight:600}
+.cellbtn{width:100%;text-align:left;background:#fff;border:1px solid #dbe3e8;border-radius:8px;padding:8px;font:inherit;cursor:pointer;min-height:56px}.cellbtn:hover{border-color:var(--green)}.cellbtn.empty{color:#51606f;background:#f5f8f6;border-style:dashed}
+.evt{display:inline-block;background:#fdecc8;color:#7a4a05;border-radius:6px;padding:1px 6px;margin-top:4px;font-weight:400}.checks{display:grid;gap:4px;margin:8px 0}.checks label{display:flex;gap:8px;align-items:center}
+dialog textarea,dialog select{padding:10px;border:1px solid #b9c4cc;border-radius:8px;font:inherit;background:#fff;width:100%}dialog input:not([type=checkbox]){width:100%}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}.stat{background:#eaf1ed;border-radius:12px;padding:14px;display:grid;gap:2px}
+.stat strong{font-size:2rem}.stat span,.stat small{color:#51606f}.banner{padding:10px 12px;border-radius:8px;background:#eaf1ed;font-weight:600}.banner.insufficient{background:#fde7e4;color:var(--red)}.banner.preliminary{background:#fdecc8;color:#7a4a05}
+details{margin:8px 0}summary{cursor:pointer;color:var(--green)}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.wgrid label{display:grid;gap:3px}.wgrid input,.wgrid select,.wgrid textarea{padding:10px;border:1px solid #b9c4cc;border-radius:8px;font:inherit;background:#fff;width:100%}.wide{grid-column:1/-1}
+.bar nav{display:flex;flex-wrap:wrap;gap:2px 0;justify-content:flex-end}.chart{position:relative;height:300px}.key{display:inline-block;width:22px;height:0;border-top:3px solid var(--green);vertical-align:middle}.key.pred{border-top:3px dashed #B45309}
+.ln{margin:4px 0}.ln.pred{color:#B45309}.ln.actual{color:var(--navy);font-weight:600}.stat h3{margin:0 0 4px}.tools label{display:grid;gap:2px;font-size:.85rem}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0 0 12px}.facts dt{color:#51606f}.facts dd{margin:0;font-weight:600}

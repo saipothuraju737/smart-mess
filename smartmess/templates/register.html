@@ -1,0 +1,9 @@
+{% extends "base_auth.html" %}{% block title %}Register{% endblock %}
+{% block body %}<h1>Register your college mess</h1><p class="sub">One account per college. An administrator approves each registration.</p>
+<form data-url="/api/auth/register" data-done="Registered. An administrator must approve your college before you can log in." novalidate class="two">
+{% for n,l,i,t in [("mess_name","College / Mess name","🍽",""),("official_name","College official name","🏫",""),("affiliation_id","Affiliation / institution ID","🆔",""),("capacity","Hostel students (capacity)","👥","number"),("owner_name","Mess owner name","👤",""),("email","Official email","✉","email"),("mobile","Mobile number","📱","tel"),("username","Username","@","")] %}
+<label>{{l}}<span class="f"><i>{{i}}</i><input name="{{n}}" type="{{t or 'text'}}" required></span><small class="fe" data-for="{{n}}"></small></label>{% endfor %}
+{% for n,l in [("password","Password"),("confirm","Confirm password")] %}
+<label>{{l}}<span class="f"><i>🔒</i><input name="{{n}}" type="password" autocomplete="new-password" required><button type="button" class="eye" aria-label="Show password">👁</button></span><small class="fe" data-for="{{n}}"></small></label>{% endfor %}
+<p class="err wide" role="alert"></p><button class="go wide">Register</button></form>
+<p class="alt">Already registered? <a href="/login">Log in</a></p>{% endblock %}
