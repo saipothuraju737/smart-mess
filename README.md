@@ -159,4 +159,4 @@ render.yaml           Render blueprint     gunicorn.conf.py   server settings
 [PRD](PRD.md) · [Architecture](ARCHITECTURE.md) · [Database](DATABASE.md) · [API](API.md) · [Design](DESIGN.md) · [Security](SECURITY.md) · [Deployment](DEPLOYMENT.md) · [Implementation plan](IMPLEMENTATION_PLAN.md)
 
 ## Author
-**<Your name>** · <your email or LinkedIn> · <licence, for example MIT; add a LICENSE file>
+**<pothuraju sai>** · <saipothuraju9@gmail.com> 
