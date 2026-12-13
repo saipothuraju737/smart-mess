@@ -158,5 +158,5 @@ render.yaml           Render blueprint     gunicorn.conf.py   server settings
 ## Documentation
 [PRD](PRD.md) · [Architecture](ARCHITECTURE.md) · [Database](DATABASE.md) · [API](API.md) · [Design](DESIGN.md) · [Security](SECURITY.md) · [Deployment](DEPLOYMENT.md) · [Implementation plan](IMPLEMENTATION_PLAN.md)
 
-## Author
-**<pothuraju sai>** · <saipothuraju9@gmail.com> 
+##author
+pothuraju sai  email:saipothuraju9@gmail.com
