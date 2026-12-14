@@ -12,3 +12,4 @@ form{display:grid;gap:12px}.two{grid-template-columns:1fr 1fr}.wide{grid-column:
 .alt{text-align:center;margin:16px 0 0}a{color:#9BE7BF}.list{display:grid;gap:8px;margin:12px 0}
 .row{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.1);padding:10px;border-radius:8px}.row span{flex:1}.row button{padding:8px 12px}
 @media(max-width:560px){.two{grid-template-columns:1fr}}
+[hidden]{display:none!important}
